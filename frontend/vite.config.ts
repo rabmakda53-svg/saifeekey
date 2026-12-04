@@ -1,5 +1,6 @@
 import { createRequire } from "node:module";
 import path from "node:path";
+import tailwindcss from "@tailwindcss/vite";
 import { reactRouter } from "@react-router/dev/vite";
 import { defineConfig } from "vite";
 
@@ -42,5 +43,5 @@ export default defineConfig({
       "/mcp": "http://127.0.0.1:8080",
     },
   },
-  plugins: [...reactRouterPlugins()],
+  plugins: [tailwindcss(), ...reactRouterPlugins()],
 });
