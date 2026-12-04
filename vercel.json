@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "NITRO_PRESET=vercel AGENT_NATIVE_VERCEL_CRON_SCHEDULE=\"${AGENT_NATIVE_VERCEL_CRON_SCHEDULE:-0 9 * * *}\" pnpm build && if [ \"${VERCEL_ENV:-}\" = \"production\" ]; then AGENT_NATIVE_RELEASE_MIGRATIONS=1 pnpm migrate:production; fi",
+  "outputDirectory": ".vercel/output"
+}

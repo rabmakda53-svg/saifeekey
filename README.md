@@ -26,6 +26,33 @@ The backend listens on `http://127.0.0.1:8080`; the frontend listens on
 uses the root Agent Native server; do not start a second root `pnpm dev` while
 it is running.
 
+## Deploy on Vercel
+
+For the public website only, set the Vercel project's Root Directory to
+`frontend`. Its `vercel.json` builds Nitro's Vercel output, which serves the
+React Router site without deploying the separate backend.
+
+To deploy the complete app instead, set the Root Directory to the repository
+root. The root `vercel.json` includes the server routes and actions and runs
+production database migrations.
+
+For a full-app deployment, add these environment variables in Vercel:
+
+- `DATABASE_URL`: a persistent hosted PostgreSQL connection. Local PGlite
+  storage is not suitable for Vercel.
+- `BETTER_AUTH_SECRET`: a stable, private secret for authentication. Do not set
+  `AUTH_DISABLED=true` in production.
+- `CRON_SECRET`: a private secret used to authorize Vercel's scheduled job.
+- `AGENT_NATIVE_HOSTED_HARNESS=true`
+- `AGENT_NATIVE_DISABLE_KEEP_WARM_BACKGROUND=1`
+- `AGENT_NATIVE_RELEASE_MIGRATIONS=1`
+
+The build defaults the scheduled job sweep to `0 9 * * *` (daily at 09:00 UTC)
+for Vercel Hobby. Set `AGENT_NATIVE_VERCEL_CRON_SCHEDULE` in Vercel project
+settings before deploying to choose a different supported schedule. On Hobby,
+the sweep must remain daily; more frequent schedules require a Vercel plan that
+supports them.
+
 ## MongoDB app data
 
 The app server runs on Node.js. MongoDB can store app-specific data, while
